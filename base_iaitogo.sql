@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS base_iaitogo;
+USE base_iaitogo;
+
+CREATE TABLE IF NOT EXISTS exercice (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titre VARCHAR(255) NOT NULL,
+    auteur VARCHAR(255) NOT NULL,
+    date_creation DATE NOT NULL
+);

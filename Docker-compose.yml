@@ -1,0 +1,22 @@
+services:
+  web:
+    build: .
+    container_name: php_app
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: base_iaitogo
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./base_iaitogo.sql:/docker-entrypoint-initdb.d/base_iaitogo.sql
+
+volumes:
+  mysql_data:
